@@ -1,50 +1,46 @@
-# Declarative Azure Container Instance Deployment via ARM Template Lab
+# Deploying Azure Container Instances with an ARM Template
 
-Implementation documenting the declarative provisioning, resource validation, and web workload verification of an Azure Container Instance (instancecontainer) using an Azure Resource Manager (ARM) template in the East US region.
+## Objective
 
----
+Deploy an Azure Container Instance declaratively with an Azure Resource Manager template, verify the container group in the Azure Portal, and validate the web workload in a browser.
 
-## 1. Architecture & Provisioned Resources
+## Resources Created
 
-All lab infrastructure was provisioned in the East US region under a dedicated resource group:
+- Container group `instancecontainer` in East US, Standard SKU, Linux
+- 1 vCPU and 2 GB memory, restart policy Always
+- Container image `mcr.microsoft.com/azuredocs/aci-helloworld`
+- Public IP address exposing HTTP port 80
+- ARM template `template.json` at the repository root
 
-* Container group: instancecontainer - Standard SKU Linux container group configured with 1 vCPU, 2 GB memory, restart policy Always, and public IP allocation
-* Container image: mcr.microsoft.com/azuredocs/aci-helloworld - Sample web workload exposing HTTP port 80
-* Public endpoint: Public IP address exposing port 80 for external web access
+## Implementation
 
-![Resource Group Inventory](resources.png)
+### 1. Upload and deploy the ARM template
 
-*Resource group overview confirming the provisioned container instance resource.*
+Uploaded `template.json` to Azure Cloud Shell and ran an Azure Resource Manager group deployment with `instancecontainer` as the container group name parameter.
 
----
+![Upload and deploy ARM template](images/02-upload-arm-template.png)
 
-## 2. Implementation & Deployment
+### 2. Verify the container instance
 
-### Step 1: Upload and Deploy ARM Template via Azure CLI
+Inspected `instancecontainer` in the Azure Portal and confirmed the container group was Running with a Succeeded provisioning state on the Standard SKU.
 
-Uploaded template.json to Cloud Shell and executed an Azure Resource Manager group deployment, supplying instancecontainer as the target container group name parameter.
+![Verify container instance](images/03-verify-container-instance.png)
 
-![Upload and Deploy Template](upload-run-arm-template.png)
-*Cloud Shell confirmation of uploaded template.json and execution of the az deployment group create command.*
+### 3. Review the deployed resources
 
----
+Reviewed the resource group to confirm the container instance resource was created in East US.
 
-### Step 2: Verify Container Instance Deployment in Azure Portal
+![Resource group resources](images/01-resource-group-resources.png)
 
-Inspected instancecontainer in the Azure Portal to confirm that the container group transitioned to Running status with a Succeeded provisioning state on the Standard SKU.
+## Validation
 
-![Verify Instance Deployment](verify-instance-deployment.png)
-*Portal essentials view verifying running state, Linux OS type, and allocated public IP.*
+Opened the public IP address in a web browser. The container responded on port 80 with the Welcome to Azure Container Instances page.
 
----
+![Validate web application](images/04-validate-web-application.png)
 
-### Step 3: Validate Active Web Application
+## Key Learnings
 
-Accessed the public IP address in a web browser to confirm that the deployed container was actively listening on port 80 and serving the web application.
-
-![Validate Container Webpage](validation-instance.png)
-*Browser confirmation rendering the Welcome to Azure Container Instances! landing page.*
-
-
-
-
+- Declarative deployment with ARM templates
+- Azure Cloud Shell template upload and group deployment
+- Azure Container Instances configuration and public IP exposure
+- Validating a containerised web workload
